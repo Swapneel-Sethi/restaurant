@@ -29,7 +29,7 @@ async function generatePdf(bill:any){
   const regular=await doc.embedFont(StandardFonts.Helvetica);
   const bold=await doc.embedFont(StandardFonts.HelveticaBold);
   let y=790;
-  const money=(p:number)=>"₹"+(p/100).toFixed(2);
+  const money=(p:number)=>"Rs "+(p/100).toFixed(2);
   page.drawText("DineFlow",{x:40,y,size:22,font:bold,color:rgb(0.09,0.3,0.26)});
   y-=30;
   page.drawText("Invoice "+bill.invoice_number,{x:40,y,size:11,font:bold});
