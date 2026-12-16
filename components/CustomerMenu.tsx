@@ -1,0 +1,8 @@
+"use client";
+import {useEffect,useMemo,useState} from "react";import {browserDb} from "@/lib/supabase";
+const money=(p:number)=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(p/100);
+export default function CustomerMenu({data}:{data:any}){const [sb]=useState(()=>browserDb()),[guest,setGuest]=useState(false),[state,setState]=useState<any>(null),[cat,setCat]=useState("all"),[q,setQ]=useState(""),[cart,setCart]=useState<any[]>([]),[selected,setSelected]=useState<any>(null),[mods,setMods]=useState<string[]>([]),[note,setNote]=useState(""),[msg,setMsg]=useState(""),[bill,setBill]=useState<any>(null),[tip,setTip]=useState(0),[code,setCode]=useState(""),[account,setAccount]=useState(false),[email,setEmail]=useState(""),[authMsg,setAuthMsg]=useState(""),[busy,setBusy]=useState(false);
+const items=data.items??[];const filtered=useMemo(()=>items.filter((i:any)=>(cat==="all"||i.category_id===cat)&&(!q||String(i.name+" "+(i.description??"")).toLowerCase().includes(q.toLowerCase()))),[items,cat,q]);const count=cart.reduce((s,x)=>s+x.quantity,0),subtotal=cart.reduce((s,x)=>s+(x.item.price_paise+x.modifier_total)*x.quantity,0);
+async function api(b:any){const r=await fetch("/api/guest",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)}),j=await r.json();if(!r.ok||j.error)throw new Error(j.error||"Request failed");return j}
+async function refresh(){try{setState(await api({action:"state"}))}catch{}}
+useEffect(()���q�^

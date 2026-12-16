@@ -1,0 +1,3 @@
+import {notFound} from "next/navigation";import {serverDb} from "@/lib/supabase";import CustomerMenu from "@/components/CustomerMenu";
+export const dynamic="force-dynamic";
+export default async function Page({params}:{params:Promise<{restaurant:string;table:string}>}){const p=await params;const {data,error}=await serverDb().rpc("get_public_menu",{p_token:p.table});if(error||!data)notFound();const slug=String(data.restaurant?.name??"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");if(slug!==p.restaurant)notFound();return <CustomerMenu data={data}/>}

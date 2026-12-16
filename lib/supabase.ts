@@ -1,0 +1,3 @@
+import {createClient} from "@supabase/supabase-js";
+export const serverDb=(token?:string)=>createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,token?{global:{headers:{Authorization:"Bearer "+token}}}:undefined);
+export const browserDb=()=>createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
